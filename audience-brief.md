@@ -1,9 +1,11 @@
-# SmartSociety — IIST Day 1, Module 01, Task 2
+# SmartSociety — AI-powered Society Management System
 
-**Scope:** Complaint management only  
+**Current working slice:** Complaint management only
 **Users:** Resident and Caretaker  
 **Technology:** MERN-oriented demo — React/Vite client, Node/Express API, Mongoose, MongoDB  
 **Status:** Working local MVP demo, verified on 10 December 2026
+
+SmartSociety is the broader AI-powered Society Management System vision. Complaint Management is its first working user flow; the current local MVP does not yet include an AI integration or the broader society modules.
 
 ## 1. Selected problem
 

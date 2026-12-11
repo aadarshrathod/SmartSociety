@@ -1,5 +1,8 @@
 # SmartSociety Resident User Guide — v2
 
+**Product:** SmartSociety — AI-powered Society Management System
+**Current working flow:** Complaint Management
+
 ## Complaint submit karna
 
 1. App mein **Resident** select karein aur apna naam/room select karein.

@@ -29,6 +29,48 @@ SmartSociety is currently a complaint-only local MVP. Treat broader billing, vis
 - Do not claim real OTP, WhatsApp, UPI verification, production persistence, or AI integration unless verified in code and tests.
 - Use synthetic/demo data only unless the user explicitly provides an approved dataset.
 
+## Setup, test, and deploy
+
+### Windows local setup
+
+- Required tools: Node.js 24.18.1 or a compatible current LTS, npm 12.0.2 or compatible, WSL2 with Ubuntu, and Docker Desktop.
+- From the repository root, install dependencies:
+
+      npm install --prefix server
+      npm install --prefix client
+
+- Start the API in one PowerShell terminal:
+
+      npm run dev --prefix server
+
+- Start the React client in a second PowerShell terminal:
+
+      npm run dev --prefix client
+
+- Open `http://localhost:5173` and check `http://localhost:5000/api/health`.
+- The API uses `server/MONGODB_URI` when configured; otherwise it starts an ephemeral `mongodb-memory-server` database and loses demo data when stopped.
+- Workstation checks:
+
+      wsl.exe -d Ubuntu-24.04 -- bash -lc "printf 'WSL_OK\\n'; uname -sr"
+      docker run --rm hello-world
+
+### Tests and build
+
+- API tests: `npm test --prefix server`.
+- Client production build: `npm run build --prefix client`.
+- Do not mark the API suite green when the local MongoDB test process fails to start; record the runtime failure separately from assertion failures.
+- The 11 December 2026 Windows check found the client build passing, while `mongodb-memory-server` failed to start `mongod` with an internal `fassert` error. See `setup-check.md` and `docs/remaining-work.md`.
+
+### Deployment status and planned steps
+
+- Production deployment is not implemented or verified. There is currently no Dockerfile, CI pipeline, production MongoDB, authentication, monitoring, backup, or public application URL.
+- When deployment work is authorized, use this sequence:
+  1. Provision a persistent MongoDB and set `MONGODB_URI` and `PORT` as server secrets.
+  2. Run `npm test --prefix server` and `npm run build --prefix client` in CI.
+  3. Deploy the API with `npm start --prefix server` and serve `client/dist` from a static host or reverse proxy.
+  4. Configure HTTPS, the API origin, health checks, logs, backups, and rollback before calling it production.
+  5. Re-run the resident-to-caretaker smoke flow with synthetic data only.
+
 ## Current status
 
 Implemented and locally verified: resident complaint submission, caretaker complaint visibility, `Pending`/`In Progress`/`Resolved` status updates, resident read-back after reload, basic validation, and the two API tests in `server/test/complaints.test.js`.

@@ -1,5 +1,8 @@
 # SmartSociety Resident User Guide — v1
 
+**Product:** SmartSociety — AI-powered Society Management System
+**Current working flow:** Complaint Management
+
 ## Is guide ke baare mein
 
 Yeh guide SmartSociety ke current complaint-management demo ke liye hai. Ismein sirf woh features explain kiye gaye hain jo current app aur existing verification report mein working mile.

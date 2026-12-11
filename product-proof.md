@@ -1,10 +1,12 @@
-# SmartSociety — Product proof and 60-second demo
+# SmartSociety — AI-powered Society Management System
+
+## Product proof and 60-second demo
 
 > **Status:** Complaint-only local MVP/prototype for the Society Management domain. This document describes only the behavior verified in the repository and local checks; it does not claim production authentication, customers, revenue, deployment, or adoption.
 
 ## Product in one sentence
 
-SmartSociety turns a resident’s complaint into a shared record: the resident submits it once, the caretaker sees the queue and updates the status, and the resident can read the latest status after reload.
+SmartSociety’s first working flow turns a resident’s complaint into a shared record: the resident submits it once, the caretaker sees the queue and updates the status, and the resident can read the latest status after reload.
 
 The problem and this end-to-end scope are documented in [audience-brief.md](audience-brief.md) and [AGENTS.md](AGENTS.md). The interface also states the same scope in [client/src/App.jsx](client/src/App.jsx).
 
@@ -27,7 +29,7 @@ Use the local UI at http://localhost:5173/ with the API running at http://localh
 
 | Time | Screen action | What to say/show |
 |---|---|---|
-| 0–6s | Open the UI and point to the “Complaint-only demo” label. | “This is SmartSociety, a Society Management complaint-only local MVP. It addresses the repeated call-and-follow-up problem.” |
+| 0–6s | Open the UI and point to the “Complaint Management · Demo” label. | “This is SmartSociety, an AI-powered Society Management System. Complaint Management is the first working local flow, addressing the repeated call-and-follow-up problem.” |
 | 6–18s | Stay on the Resident view as **Asha Verma · A-101**. Enter a dummy title and description, then submit. | “A resident records the issue once with enough detail for the caretaker.” Show the new card appearing with **Pending**. |
 | 18–30s | Switch the UI’s **demo account** to **Caretaker · Ramesh Yadav**. | “The caretaker gets a queue of complaints from the demo society.” Show the complaint, reporter, room, and description. |
 | 30–43s | Change the complaint from **Pending** to **In Progress**, then to **Resolved**. | “The caretaker owns the status update. The dashboard counters update with each state.” |

@@ -2,8 +2,8 @@
 
 ## Resume-ready version
 
-**SmartSociety — Complaint Management MVP**  
-*Society Management domain · MERN-oriented local prototype*
+**SmartSociety — AI-powered Society Management System**
+*Complaint Management first working flow · MERN-oriented local prototype*
 
 - Built a complaint-only local MVP that lets residents submit a title and description, lets caretakers view the demo-society queue and update status, and lets residents read the latest status after reload.
 - Implemented a React/Vite frontend with a Node.js/Express API, Mongoose complaint model, MongoDB persistence, and a mongodb-memory-server fallback for local demonstrations.
@@ -19,7 +19,7 @@
 
 ## 60-second demo cue card
 
-1. **0–6s:** Open http://localhost:5173/; identify it as a complaint-only Society Management MVP.
+1. **0–6s:** Open http://localhost:5173/; identify it as SmartSociety, an AI-powered Society Management System whose first working flow is Complaint Management.
 2. **6–18s:** Use synthetic **Asha Verma · A-101** in Resident view; submit a dummy complaint and point to Pending.
 3. **18–30s:** Switch to synthetic **Ramesh Yadav** in Caretaker view; show the same complaint in the dashboard.
 4. **30–43s:** Change Pending → In Progress → Resolved; point to the status counters.

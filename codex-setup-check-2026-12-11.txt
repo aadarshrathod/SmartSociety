@@ -1,0 +1,6 @@
+Codex setup file-creation check
+Date: 11 December 2026 (IST)
+Startup: SmartSociety — AI-powered Society Management System
+First working flow: Complaint Management
+OS: Windows with WSL2 and Docker Desktop
+Created by: Codex in the project folder

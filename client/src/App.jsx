@@ -85,7 +85,7 @@ function ResidentView({ currentUser, complaints, onCreated }) {
       <section className="panel form-panel">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Resident flow</p>
+          <p className="eyebrow">SmartSociety · Resident flow</p>
             <h2>Report a problem</h2>
           </div>
           <span className="room-pill">{currentUser.roomNumber}</span>
@@ -126,7 +126,7 @@ function ResidentView({ currentUser, complaints, onCreated }) {
       <section className="panel">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Resident view</p>
+            <p className="eyebrow">SmartSociety · Resident view</p>
             <h2>My complaints</h2>
           </div>
           <span className="count-pill">{complaints.length}</span>
@@ -180,7 +180,7 @@ function CaretakerView({ complaints, onStatusUpdated }) {
     <section className="panel caretaker-panel">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">Caretaker flow</p>
+          <p className="eyebrow">SmartSociety · Caretaker flow</p>
           <h2>Complaint dashboard</h2>
         </div>
         <button className="secondary-button" type="button" onClick={onStatusUpdated}>
@@ -283,18 +283,18 @@ export default function App() {
         <div className="brand-lockup">
           <div className="brand-mark">SS</div>
           <div>
-            <p className="eyebrow">IIST Day 1 · Module 01 · Task 2</p>
+            <p className="eyebrow">SmartSociety · IIST Day 1 · Module 01 · Task 2</p>
             <h1>SmartSociety</h1>
-            <p className="topbar-subtitle">Complaint management MVP</p>
+            <p className="topbar-subtitle">AI-powered Society Management System</p>
           </div>
         </div>
-        <span className="scope-chip">Complaint-only demo</span>
+        <span className="scope-chip">Complaint Management · Demo</span>
       </header>
 
       <main>
         <section className="intro-card">
           <div>
-            <p className="eyebrow">Smallest useful product</p>
+            <p className="eyebrow">SmartSociety · First working flow</p>
             <h2>One complaint record, visible to the right people.</h2>
             <p className="intro-copy">
               Residents report once. Caretakers see the queue. Status changes remain visible to the resident.
@@ -311,8 +311,8 @@ export default function App() {
 
         <section className="role-toolbar">
           <div>
-            <p className="eyebrow">Demo account</p>
-            <strong>Switch perspective</strong>
+            <p className="eyebrow">SmartSociety demo access</p>
+            <strong>Choose your demo view</strong>
           </div>
           <div className="role-buttons">
             <button
@@ -354,7 +354,7 @@ export default function App() {
       </main>
 
       <footer className="footer-note">
-        Demo data only · Real authentication, billing, payments, visitors, notices, and AI are outside this task.
+        SmartSociety demo · Synthetic data only · Real authentication, billing, payments, visitors, notices, and AI are outside this task.
       </footer>
     </div>
   );
