@@ -1,0 +1,24 @@
+node_modules/
+dist/
+server/.mongodb-binaries/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+
+/gh
+
+# Original browser and Codex captures. Share app-only crops from docs/ui-evidence/.
+/ui-check-08-browser-current.png
+/ui-check-09-resident-status-and-duplicate-clean.png
+/ui-check-09-resident-status-and-duplicate.png
+/ui-check-10-caretaker-dashboard.png
+/ui-check-11-empty-validation.png
+/ui-check-12-reload-persisted.png
+/verification-01-resident-initial.jpg
+/verification-02-resident-submitted.jpg
+/verification-03-caretaker-dashboard.jpg
+/verification-04-invalid-input.jpg
+/verification-06-reload-persisted.jpg
+/ui-check-*.png
+/verification-*.jpg
