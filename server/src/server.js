@@ -10,10 +10,18 @@ async function start() {
   await connectDatabase();
   await seedDemoData();
 
-  const server = app.listen(port, () => {
-    console.log('SmartSociety complaint API listening on http://localhost:' + port);
-    console.log('MongoDB mode: ' + getConnectionMode());
+  const server = await new Promise((resolve, reject) => {
+    const listener = app.listen(port, (error) => {
+      if (error) {
+        reject(error);
+        return;
+      }
+      resolve(listener);
+    });
   });
+
+  console.log('SmartSociety complaint API listening on http://localhost:' + server.address().port);
+  console.log('MongoDB mode: ' + getConnectionMode());
 
   const shutdown = async () => {
     server.close(async () => {
@@ -26,8 +34,13 @@ async function start() {
   process.on('SIGTERM', shutdown);
 }
 
-start().catch((error) => {
+start().catch(async (error) => {
   console.error('Unable to start SmartSociety complaint API.', error);
+  try {
+    await closeDatabase();
+  } catch (cleanupError) {
+    console.error('Unable to close the MongoDB connection.', cleanupError);
+  }
   process.exit(1);
 });
 

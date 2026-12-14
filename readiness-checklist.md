@@ -4,7 +4,7 @@
 **Startup:** SmartSociety  
 **Positioning:** AI-powered Society Management System  
 **Current working wedge:** Complaint Management  
-**Checklist date:** 11 December 2026 (IST)
+**Checklist date:** 11 December 2026 (IST), updated 14 December after [Day 2 verification](evidence/day2.md)
 
 ## 1. Identity and problem
 
@@ -25,6 +25,7 @@
 - [x] Empty required fields are rejected.
 - [x] First user flow is recorded in [docs/first-user-flow.md](docs/first-user-flow.md).
 - [x] Browser evidence and the known duplicate-complaint issue are recorded in [ui-check.md](ui-check.md).
+- [x] Day 2 confirmed Chrome creation, caretaker updates, reload, invalid-input rejection, and direct MongoDB read-back. The test database is temporary and loses records when the API/database process stops.
 - [ ] Duplicate-complaint policy is decided and implemented. Exact duplicate submissions are currently accepted.
 
 ## 3. AI claim boundary
@@ -48,17 +49,16 @@
 
 ## 5. Test and build status
 
-- [x] Client production build passed with `npm run build` in `client`.
-- [ ] API test suite is green in the current Windows environment.
-- [!] API tests are currently blocked before assertions: `mongodb-memory-server` launches a local `mongod` that exits with an internal `fassert` error.
-- [!] An isolated Docker MongoDB fallback was attempted, but the `mongo:7` image pull failed with a Docker Desktop containerd input/output error.
-- [x] The blocked test result is recorded honestly in [setup-check.md](setup-check.md), not presented as a passing test.
+- [x] Client production build passed with `npm run build --prefix client` on 14 December.
+- [x] Both API tests passed with `npm test --prefix server` on the Windows host on 14 December.
+- [x] Direct API and Vite proxy health passed after moving the processes out of the AppContainer. The occupied-port error was reported correctly.
+- [ ] Repeat the API checks on a clean environment or CI. The 11 December local `mongod` `fassert` and Docker image pull failure remain in [setup-check.md](setup-check.md).
 
 ## 6. Repository and source control
 
 - [x] Local project is a Git repository on branch `main`.
 - [x] Remote is `https://github.com/aadarshrathod/SmartSociety.git`.
-- [x] GitHub repository `aadarshrathod/SmartSociety` is verified **private**.
+- [ ] Confirm and resolve the intended visibility. GitHub metadata showed `aadarshrathod/SmartSociety` as **public** on 14 December, although it was recorded as private on 11 December.
 - [x] Existing project files and current MVP scope are preserved.
 - [x] No new product feature was implemented for this checklist; only documentation deliverables were added.
 
@@ -86,8 +86,10 @@
 
 ## Readiness decision
 
-**Prototype/demo readiness:** Conditional — the first complaint flow is demonstrable locally.  
-**Technical release readiness:** Not ready — API tests need a reliable MongoDB test runtime and production deployment is not verified.  
+**Prototype/demo readiness:** Conditional — the first complaint flow passed on the Windows host with temporary MongoDB.
+
+**Technical release readiness:** Not ready — a clean CI test run, persistent MongoDB and production deployment remain unverified.
+
 **Public launch readiness:** Not ready — the domain, authentication, production authorization, persistent deployment, and operations are pending.
 
 ## Deadline record

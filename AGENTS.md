@@ -7,7 +7,8 @@ SmartSociety is currently a complaint-only local MVP. Treat broader billing, vis
 ## Start here
 
 - Current product scope and run instructions: `audience-brief.md`
-- Latest browser verification and known duplicate issue: `ui-check.md`
+- Latest verification, repository visibility, and Day 3 next steps: `evidence/day2.md`
+- Earlier browser verification and known duplicate issue: `ui-check.md`
 - Resident-facing verified flow: `docs/resident-guide-v2.md`
 - Product requirements: `docs/product-requirements.md`
 - Business and founder context: `docs/founder-discovery.md`, `docs/society-market-research.md`
@@ -39,7 +40,7 @@ SmartSociety is currently a complaint-only local MVP. Treat broader billing, vis
       npm install --prefix server
       npm install --prefix client
 
-- Start the API in one PowerShell terminal:
+- Start the API in a normal Windows PowerShell terminal on the host. The Codex AppContainer run could bind the port but could not accept host loopback connections:
 
       npm run dev --prefix server
 
@@ -47,8 +48,8 @@ SmartSociety is currently a complaint-only local MVP. Treat broader billing, vis
 
       npm run dev --prefix client
 
-- Open `http://localhost:5173` and check `http://localhost:5000/api/health`.
-- The API uses `server/MONGODB_URI` when configured; otherwise it starts an ephemeral `mongodb-memory-server` database and loses demo data when stopped.
+- Open `http://127.0.0.1:5173/` and check direct API health at `http://localhost:5000/api/health` and Vite proxy health at `http://127.0.0.1:5173/api/health`.
+- Set `MONGODB_URI` in the server environment to use a configured database. The default ephemeral `mongodb-memory-server` database retains demo records during page reloads and loses them when the API/database process stops.
 - Workstation checks:
 
       wsl.exe -d Ubuntu-24.04 -- bash -lc "printf 'WSL_OK\\n'; uname -sr"
@@ -59,7 +60,7 @@ SmartSociety is currently a complaint-only local MVP. Treat broader billing, vis
 - API tests: `npm test --prefix server`.
 - Client production build: `npm run build --prefix client`.
 - Do not mark the API suite green when the local MongoDB test process fails to start; record the runtime failure separately from assertion failures.
-- The 11 December 2026 Windows check found the client build passing, while `mongodb-memory-server` failed to start `mongod` with an internal `fassert` error. See `setup-check.md` and `docs/remaining-work.md`.
+- On 14 December 2026 the Windows host rerun passed both API tests and the client build. On 11 December, `mongodb-memory-server` failed before the API assertions ran. See `evidence/day2.md` and `setup-check.md`.
 
 ### Deployment status and planned steps
 
@@ -75,11 +76,13 @@ SmartSociety is currently a complaint-only local MVP. Treat broader billing, vis
 
 Implemented and locally verified: resident complaint submission, caretaker complaint visibility, `Pending`/`In Progress`/`Resolved` status updates, resident read-back after reload, basic validation, and the two API tests in `server/test/complaints.test.js`.
 
+GitHub metadata showed the repository as public on 14 December 2026. See `evidence/day2.md` before using the historical private status in readiness material.
+
 Not implemented: real authentication, production authorization/multi-tenancy, billing/payments, visitors, notices/notifications, attachments/categories/priorities/assignment/history, AI, and production operations.
 
 ## Pending work
 
-1. Decide and implement the duplicate-complaint policy. The latest UI check found that an identical complaint is accepted; block vs warning vs intentional reopen is still a product decision.
+1. Decide and implement the duplicate-complaint policy. The 11 December UI check found that an identical complaint was accepted. Blocking, warning, and intentional reopening are still product decisions.
 2. Resolve the business decisions listed in `docs/founder-discovery.md`, `docs/product-requirements.md`, and the roadmap before expanding scope.
 3. Continue the roadmap in order: authentication/tenant isolation, society and room data, billing/manual UPI review, caretaker operations, notices, visitors, then human-reviewed AI.
 4. Add tests and security/audit coverage before describing any planned module as complete.

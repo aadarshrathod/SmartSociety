@@ -3,7 +3,7 @@
 **Current working slice:** Complaint management only
 **Users:** Resident and Caretaker  
 **Technology:** MERN-oriented demo — React/Vite client, Node/Express API, Mongoose, MongoDB  
-**Status:** Working local MVP demo, verified on 10 December 2026
+**Status:** Local complaint MVP verified on 14 December 2026. See [Day 2 verification](evidence/day2.md).
 
 SmartSociety is the broader AI-powered Society Management System vision. Complaint Management is its first working user flow; the current local MVP does not yet include an AI integration or the broader society modules.
 
@@ -52,7 +52,7 @@ Install dependencies from the repository root:
     npm install --prefix server
     npm install --prefix client
 
-Start the API in one terminal:
+Start the API in one normal Windows PowerShell terminal on the host:
 
     npm run dev --prefix server
 
@@ -62,10 +62,11 @@ Start the React client in another terminal:
 
 Open:
 
-- UI: http://localhost:5173
+- UI: http://127.0.0.1:5173/
 - API health: http://localhost:5000/api/health
+- API health through Vite: http://127.0.0.1:5173/api/health
 
-The API accepts a real MongoDB connection through server/MONGODB_URI. If it is not set, the demo starts an ephemeral MongoDB instance using mongodb-memory-server. That fallback is suitable for local demonstration and test verification; its data is lost when the API process stops.
+The API uses the server's `MONGODB_URI` environment variable for a configured database. By default, `mongodb-memory-server` provides a temporary local MongoDB. Records survive a browser reload while the same server is running and are lost when the API/database process stops.
 
 For a persistent local MongoDB:
 
