@@ -1,0 +1,49 @@
+\newcommand{\DecisionTable}{%
+  \begin{reporttable}
+  \captionof{table}{Key decisions reflected in the implementation}
+  \label{tab:decisions}
+  \begin{tabularx}{\linewidth}{@{}L{0.22\linewidth}Y@{}}
+  \toprule
+  \textbf{Decision} & \textbf{Implementation} \\
+  \midrule
+  Password sign-in & bcrypt password hashes, a 30-minute bearer JWT, and a per-IP limit on failed sign-ins. The browser keeps the token in same-tab session storage. \cite{client,app} \\
+  Server-enforced access & Express loads the account from MongoDB on authenticated requests. Residents create and read their own complaints in their society. Caretakers list, read and update within their society. \cite{app} \\
+  Explicit status & The API trims and validates title and description and sets new complaints to Pending. Caretakers can save Pending, In Progress or Resolved. \cite{app} \\
+  Local persistence & Compose binds the app to loopback and uses an authenticated MongoDB service with a named volume and database-scoped app credentials. MongoDB publishes no host port. \cite{compose,security} \\
+  \bottomrule
+  \end{tabularx}
+  \end{reporttable}
+}
+
+\newcommand{\VerificationTable}{%
+  \begin{reporttable}
+  \captionof{table}{Observed app checks and their evidence}
+  \label{tab:verification}
+  \begin{tabularx}{\linewidth}{@{}L{0.22\linewidth}Y@{}}
+  \toprule
+  \textbf{Check} & \textbf{Observed result} \\
+  \midrule
+  API suite & 10 passed, 0 failed with isolated MongoDB 7.0.24. Covered sign-in, invalid and expired tokens, roles, ownership, society isolation, validation, status read-back, throttling and startup guards. An earlier archive download ran out of disk space before assertions. \cite{security,rerun,api} \\
+  Client and browser & Vite production build passed. Chrome verified the Resident--Caretaker--Resident flow, keyboard navigation, validation and refresh-error recovery. The 390\,$\times$\,844 phone flow used emulation. \cite{rerun,browser} \\
+  Authenticated Compose & The recorded run verified database access restrictions, healthy services, and matching complaint payloads after restart and forced recreation. Server and client npm audits reported zero vulnerabilities in that run. \cite{security} \\
+  Local recovery & Isolated restore matched 9 documents, 6 indexes and both collections' options. Day 3 also recorded 4.42\,ms p95 for the Caretaker complaint list across 30 sequential loopback requests. \cite{restore} \\
+  \bottomrule
+  \end{tabularx}
+  \end{reporttable}
+}
+
+\newcommand{\ExperimentTable}{%
+  \begin{reporttable}
+  \captionof{table}{Recorded AI and ML results on synthetic inputs}
+  \label{tab:experiments}
+  \begin{tabularx}{\linewidth}{@{}L{0.23\linewidth}L{0.31\linewidth}Y@{}}
+  \toprule
+  \textbf{Experiment} & \textbf{Setup} & \textbf{Measured result} \\
+  \midrule
+  Random Forest priority & 48 train, 18 held out. Same four inputs and split with 3 and 5 trees. & Both 16/18 correct (88.9\%) and 5/6 High recall. \cite{ml} \\
+  Multinomial Naive Bayes category & 40 train, 16 held out. Test title only, then title plus description. & 8/16 correct (50.0\%) with title only, 16/16 (100.0\%) with description. \cite{ml} \\
+  Browser LLM screening & GPT-6 Luna and Claude Haiku 5.5 via Duck.ai. One batch of 24 per model. & Each scored 24/24 exact labels and 48/48 summary rubric points. \cite{llm} \\
+  \bottomrule
+  \end{tabularx}
+  \end{reporttable}
+}

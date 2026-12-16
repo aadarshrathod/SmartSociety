@@ -22,9 +22,5 @@ const DEMO_USERS = Object.freeze([
   }
 ]);
 
-function getDemoUser(id) {
-  return DEMO_USERS.find((user) => user.id === id);
-}
-
-module.exports = { DEMO_USERS, getDemoUser };
+module.exports = { DEMO_USERS };
 

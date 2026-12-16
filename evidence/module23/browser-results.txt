@@ -1,0 +1,13 @@
+Chromium 158.0.8127.109 | localhost Vite + real Express/MongoDB | Asia/Kolkata
+PASS Desktop keyboard skip link, focus ring, tab order, native required sign-in, live 401, corrected sign-in, main focus
+PASS Responsive layout width checks for both roles at 320, 390, 680, 768, 1024 and 1440 CSS px
+PASS Resident keyboard order and invalid whitespace/empty inputs show inline errors, focus first invalid field, send zero POSTs
+PASS Resident injected POST 503 preserves draft; retry hits real POST 201, clears fields, announces success and shows Pending; repeat Enter during save sends no extra POST. ID 6b226ff982c94c41aefdbe40
+PASS Caretaker keyboard selection keeps saved badge until confirmed. PATCH 503 keeps draft, retry PATCH 200 saves In Progress. Resident refresh sees In Progress. Real Resolved save survives a stale refresh response and resident reload. Queue counts follow confirmed saves.
+PASS Injected refresh failure preserves last loaded list. Real refresh clears error and reads persisted status.
+PASS 390 px touch emulation: resident tap creates live record, caretaker taps Save for both transitions, resident tap-refresh sees Resolved. ID 6b226ffa82c94c41aefdbe41
+PASS Second resident only sees own seeded complaint. Sign-out clears same-tab session and returns focus to main.
+PASS Initial GET delay displays loading, 503 displays error without empty-state flash, Retry fetches live results and restores main focus.
+PASS resident empty state on an injected 200 empty list; no placeholder records
+PASS caretaker empty state on an injected 200 empty list; no placeholder records
+PASS No uncaught page errors across the browser checks.

@@ -1,0 +1,12 @@
+.env*
+.secrets/
+.git/
+.vercel/
+node_modules/
+client/dist/
+server/.mongodb-binaries/
+server/test/
+docs/
+evidence/
+experiments/
+output/

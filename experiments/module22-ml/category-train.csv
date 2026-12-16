@@ -1,0 +1,41 @@
+id,title,description,category
+NB-TR01,Water leaking,Water drips from a pipe under the kitchen sink.,Plumbing
+NB-TR02,Tank overflow,Water is spilling from the overhead tank and the valve will not close.,Plumbing
+NB-TR03,Bathroom tap leak,The loose tap keeps dripping water onto the bathroom floor.,Plumbing
+NB-TR04,Blocked washbasin,Water backs up in the sink when we open the tap.,Plumbing
+NB-TR05,No water in flat,There is no water from either tap and the main supply valve is open.,Plumbing
+NB-TR06,Drain blockage,The drain pipe is clogged and water collects on the floor.,Plumbing
+NB-TR07,Low water pressure,Water comes out slowly from every tap in the kitchen.,Plumbing
+NB-TR08,Wet utility floor,A leaking supply pipe keeps leaving water on the floor.,Plumbing
+NB-TR09,Toilet cistern leak,Water keeps running from the cistern after flushing.,Plumbing
+NB-TR10,Pipe burst,The bathroom pipe cracked and water is pouring across the floor.,Plumbing
+NB-TR11,Power cut,The lights and sockets shut off when the breaker tripped.,Electrical
+NB-TR12,Sparking outlet,The wall socket sparks when a lamp is plugged in.,Electrical
+NB-TR13,Corridor lights out,The corridor light switch stopped working and the bulbs are dark.,Electrical
+NB-TR14,Switchboard buzzing,The switchboard is buzzing and the power flickers.,Electrical
+NB-TR15,Tripped breaker,The power returns for a moment before the breaker trips again.,Electrical
+NB-TR16,Ceiling fan outage,There is no power at the ceiling fan switch.,Electrical
+NB-TR17,Loose live wire,An exposed wire is sparking near the meter panel.,Electrical
+NB-TR18,Dark staircase,The stairs have no lights since the electrical circuit failed.,Electrical
+NB-TR19,Burnt socket,The power socket is blackened and smells of burnt plastic.,Electrical
+NB-TR20,Flickering lights,The lobby lights flicker and the power switch feels hot.,Electrical
+NB-TR21,Lift doors stuck,The lift doors are jammed and will not close.,Lift
+NB-TR22,Elevator won't move,The elevator car is stuck between floors and the display is frozen.,Lift
+NB-TR23,Lift buttons unresponsive,The lift call button does not summon the car.,Lift
+NB-TR24,Passengers stuck in lift,The lift suddenly stopped and the doors will not open.,Lift
+NB-TR25,Lift stops unevenly,The car stops above the landing floor and the lift doors open.,Lift
+NB-TR26,Elevator parked upstairs,The elevator is stuck on the top floor with its doors open.,Lift
+NB-TR27,Lift jerks,The lift car jerks while moving between floors.,Lift
+NB-TR28,Door alarm in lift,The lift doors keep reopening and the car will not move.,Lift
+NB-TR29,Blank elevator display,The lift stopped between two floors and the panel shows nothing.,Lift
+NB-TR30,Lift doors will not open,The car reached the landing but the doors stayed shut.,Lift
+NB-TR31,Overflowing bins,Garbage from the full bins is scattered around the collection area.,Housekeeping
+NB-TR32,Lobby needs mopping,Mud and footprints are all over the entrance floor.,Housekeeping
+NB-TR33,Trash in garden,Food wrappers and cups have been left along the garden path.,Housekeeping
+NB-TR34,Dusty stairwell,The stairs need sweeping to remove dust and dirt.,Housekeeping
+NB-TR35,Missed waste pickup,The full garbage bags have not been collected for two days.,Housekeeping
+NB-TR36,Dirty common restroom,The restroom floor needs cleaning and the bin is full.,Housekeeping
+NB-TR37,Spilled juice,The sticky lobby floor needs mopping after a drink spill.,Housekeeping
+NB-TR38,Litter near parking,Please collect the trash and sweep the parking area.,Housekeeping
+NB-TR39,Smelly bin room,The waste bins need emptying and the room needs cleaning.,Housekeeping
+NB-TR40,Unclean play area,Dust and litter remain after yesterday's event.,Housekeeping

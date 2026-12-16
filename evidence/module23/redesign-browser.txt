@@ -1,0 +1,11 @@
+PASS Vite proxy health returned HTTP 200 against isolated MongoDB
+Chrome 158.0.8127.109 | Windows | local Vite, Express, and disposable MongoDB | Asia/Kolkata
+PASS Keyboard sign-in, skip link, visible focus, tracking shortcut, and order from Refresh to complaint fields
+PASS Keyboard validation focuses the first invalid field and sends no complaint POST
+PASS Desktop keyboard submission returned HTTP 201, cleared the draft and displayed Pending (6b22756471ffa6d4f1f61079)
+PASS Caretaker keyboard selection keeps Pending until Save. Both PATCHes returned 200. Counts updated, the resident refreshed In Progress, and reload read back Resolved
+PASS Both dashboards avoid horizontal overflow and keep controls at least 44 CSS px high at 320, 390, 530, 680, 681, 768, 1024, 1440 px
+PASS Second resident sees only their own data. Keyboard sign-out clears the session and returns focus to sign-in
+PASS 390 × 844 touch emulation completed sign-in, report, tracking shortcut, both status saves and resident refresh to Resolved (6b22756971ffa6d4f1f6107a)
+PASS Injected refresh 503 preserves the list. A live retry clears the error
+PASS No uncaught browser errors

@@ -1,0 +1,49 @@
+id,affected_flats,hours_since_start,service_unavailable,immediate_safety_hazard,priority,scenario
+RF-TR01,1,0.5,0,0,Low,Paint chip beside a door
+RF-TR02,1,5,0,0,Low,Faded number on a parking bay
+RF-TR03,1,20,0,0,Low,Squeaky cupboard hinge
+RF-TR04,1,48,0,0,Low,Discoloured nameplate
+RF-TR05,2,1,0,0,Low,Faint scuff marks on a wall
+RF-TR06,2,8,0,0,Low,Dust on an outdoor bench
+RF-TR07,2,36,0,0,Low,Uneven paint colour on a shutter
+RF-TR08,2,72,0,0,Low,Missing decorative plant label
+RF-TR09,3,2,0,0,Low,Dry leaves beside a path
+RF-TR10,3,12,0,0,Low,Faded arrow on a well-marked corridor
+RF-TR11,3,48,0,0,Low,Old noticeboard backing has curled
+RF-TR12,4,1,0,0,Low,Small stain on an entrance wall
+RF-TR13,4,8,0,0,Low,Decorative railing paint has faded
+RF-TR14,5,2,0,0,Low,Garden bin exterior needs wiping
+RF-TR15,5,24,0,0,Low,Empty poster frame in the lobby
+RF-TR16,8,4,0,0,Low,Scuffs on a common corridor wall
+RF-TR17,1,1,1,0,Medium,Private flat water supply unavailable
+RF-TR18,1,4,1,0,Medium,Doorbell has stopped working
+RF-TR19,1,8,1,0,Medium,Ceiling fan in one flat has stopped
+RF-TR20,1,32,1,0,Medium,One flat has lost its intercom
+RF-TR21,2,2,1,0,Medium,Two flats have lost corridor intercom access
+RF-TR22,2,12,1,0,Medium,Two flats have no hot water
+RF-TR23,3,3,1,0,Medium,Tap supply is off in three flats
+RF-TR24,3,14,1,0,Medium,Three flats have no water in the kitchen
+RF-TR25,4,2,1,0,Medium,A stairwell light circuit is off and a lit route is available
+RF-TR26,4,10,1,0,Medium,Four flats have lost access to the laundry room
+RF-TR27,5,1,1,0,Medium,One lift is out and a second lift runs
+RF-TR28,5,13,1,0,Medium,Five flats have no water from their kitchen taps
+RF-TR29,4,12,0,0,Medium,Repeated low water pressure in four flats
+RF-TR30,6,2,0,0,Medium,Gate reader is intermittent and guards can open it
+RF-TR31,9,7,0,0,Medium,Recurring leaks under common washbasins
+RF-TR32,14,22,0,0,Medium,Several flats have intermittent water pressure
+RF-TR33,1,0.25,0,1,High,Sparks at a live socket
+RF-TR34,1,3,1,1,High,Overheated switchboard is smoking
+RF-TR35,2,1,0,1,High,Water is reaching exposed wiring
+RF-TR36,2,9,0,1,High,Loose overhead fixture is falling apart
+RF-TR37,3,1,1,1,High,Corridor wiring sparked when lights went out
+RF-TR38,4,0.5,0,1,High,Smoke reported from a distribution panel
+RF-TR39,7,2,0,1,High,A damaged power cable is exposed in a busy passage
+RF-TR40,11,1,1,1,High,Lift stopped with passengers inside
+RF-TR41,16,5,1,1,High,Flooding reached the common electrical room
+RF-TR42,6,4,1,0,High,Complete water outage for six flats
+RF-TR43,6,12,1,0,High,Six flats lost their only water supply
+RF-TR44,8,1,1,0,High,Water supply is off along an entire wing
+RF-TR45,9,17,1,0,High,Water pump outage cut supply to nine flats
+RF-TR46,15,2,1,0,High,No water in fifteen flats
+RF-TR47,21,6,1,0,High,Building water line has stopped supplying twenty-one flats
+RF-TR48,30,24,1,0,High,Full block water outage

@@ -1,0 +1,19 @@
+id,affected_flats,hours_since_start,service_unavailable,immediate_safety_hazard,priority,scenario
+RF-01,8,3,1,0,High,Eight flats have had no water for three hours
+RF-02,1,1,0,1,High,Live outlet is sparking in one flat
+RF-03,25,2,0,1,High,Smoke from a common electrical cabinet
+RF-04,6,5,1,0,High,A closed supply valve left six flats without water
+RF-05,12,9,1,0,High,Twelve flats are without water after a pump fault
+RF-06,2,0.5,1,0,High,The only accessible lift is out for two flats that depend on it
+RF-07,3,6,1,0,Medium,Three flats have lost hot water
+RF-08,7,1,0,0,Medium,Seven flats have a weak but running water supply
+RF-09,1,12,1,0,Medium,One flat reports a dead intercom
+RF-10,10,18,0,0,Medium,Ten flats have intermittent mobile gate access but can enter
+RF-11,2,4,0,0,Medium,Two flats have a repeatedly jamming side gate with another entry available
+RF-12,5,7,1,0,Medium,Five flats report a laundry room outage
+RF-13,1,2,0,0,Low,One flat reports chipped paint near its buzzer
+RF-14,2,16,0,0,Low,Two flats reported dusty window grilles
+RF-15,1,72,0,0,Low,A crooked decorative sign has been reported for three days
+RF-16,4,3,0,0,Low,Four flats noticed smudges on the lobby wall
+RF-17,6,10,0,0,Low,Six flats noticed faded paint beside the garden path
+RF-18,3,24,0,0,Low,An empty planter was reported by three flats

@@ -3,7 +3,7 @@
 **Current working slice:** Complaint management only
 **Users:** Resident and Caretaker  
 **Technology:** MERN-oriented demo — React/Vite client, Node/Express API, Mongoose, MongoDB  
-**Status:** Local complaint MVP verified on 14 December 2026. See [Day 2 verification](evidence/day2.md).
+**Status:** The local complaint MVP now uses password sign-in and authenticated MongoDB in Docker Compose. See [Module 20 security verification](evidence/module20-security.md).
 
 SmartSociety is the broader AI-powered Society Management System vision. Complaint Management is its first working user flow; the current local MVP does not yet include an AI integration or the broader society modules.
 
@@ -28,50 +28,27 @@ The demo implements one end-to-end complaint flow:
 4. Caretaker changes status to Pending, In Progress, or Resolved.
 5. Resident refreshes their view and sees the updated status.
 
-Billing, payments, visitors, notices, AI, real authentication, file attachments, and notifications are intentionally not implemented.
+Residents and Caretakers sign in with a username and password. Billing, payments, visitors, notices, AI, file attachments, and notifications remain planned.
 
 ## 4. Synthetic demo accounts
 
-| Account | Role | Room |
-|---|---|---|
-| Asha Verma | Resident | A-101 |
-| Kabir Khan | Resident | B-203 |
-| Ramesh Yadav | Caretaker | Demo society |
+| Username | Account | Role | Room |
+|---|---|---|---|
+| `resident-101` | Asha Verma | Resident | A-101 |
+| `resident-203` | Kabir Khan | Resident | B-203 |
+| `caretaker-1` | Ramesh Yadav | Caretaker | Demo society |
 
-These are synthetic records. No real personal data is used.
+These accounts use synthetic data. The local setup script generates passwords and stores them in a private file outside the repository.
 
 ## 5. Run instructions
 
-Prerequisites:
+With Docker Desktop running, start the secured local stack from the repository root in PowerShell 7.
 
-- Node.js v24.18.1 or compatible current LTS
-- npm v12.0.2 or compatible
+```powershell
+./scripts/Initialize-LocalSecurity.ps1
+```
 
-Install dependencies from the repository root:
-
-    npm install --prefix server
-    npm install --prefix client
-
-Start the API in one normal Windows PowerShell terminal on the host:
-
-    npm run dev --prefix server
-
-Start the React client in another terminal:
-
-    npm run dev --prefix client
-
-Open:
-
-- UI: http://127.0.0.1:5173/
-- API health: http://localhost:5000/api/health
-- API health through Vite: http://127.0.0.1:5173/api/health
-
-The API uses the server's `MONGODB_URI` environment variable for a configured database. By default, `mongodb-memory-server` provides a temporary local MongoDB. Records survive a browser reload while the same server is running and are lost when the API/database process stops.
-
-For a persistent local MongoDB:
-
-    $env:MONGODB_URI='mongodb://127.0.0.1:27017/smartsociety'
-    npm run dev --prefix server
+Open [SmartSociety on localhost](http://127.0.0.1:5080/) and sign in with an account above. Retrieve its generated password privately from the credential file identified by the script. The [Module 20 runbook](evidence/module20-security.md) covers health checks, repeat starts, the existing MongoDB volume and host development with Vite.
 
 ## 6. Model and effort verification
 
@@ -83,9 +60,9 @@ Verified from the active Codex chat configuration:
 
 No unknown model name was assumed for this build.
 
-## 7. Actual verification evidence
+## 7. Historical Day 2 verification evidence
 
-This section contains the actual verification evidence.
+This section records the original local verification from 14 December 2026. The [Module 20 report](evidence/module20-security.md) covers the authenticated app and current tests.
 
 ### Automated API verification
 
@@ -147,10 +124,9 @@ This confirms that a complaint created by the Resident is visible to the Caretak
 
 ## 8. Remaining gaps
 
-- Demo account switching is not real authentication.
-- The fallback database is ephemeral unless MONGODB_URI points to a persistent MongoDB.
-- No password/OTP/session security exists yet.
-- No society-admin onboarding or true multi-tenant authorization exists in this small slice.
+- Resident and Caretaker account provisioning is limited to the synthetic local demo. Account onboarding, recovery, token revocation and MFA remain pending.
+- Society scoping is implemented for complaint access. Society administration and membership management remain pending.
+- The optional temporary development database loses records when its process stops. The Docker Compose setup uses persistent storage.
 - No attachments, complaint categories, priority rules, worker assignment, escalation, comments, or audit timeline are implemented.
 - No push, SMS, email, or WhatsApp integration exists.
 - No AI integration exists.

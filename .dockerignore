@@ -1,0 +1,16 @@
+**
+!client/
+client/*
+!client/index.html
+!client/package.json
+!client/package-lock.json
+!client/vite.config.js
+!client/src/
+!client/src/**
+!server/
+server/*
+!server/package.json
+!server/package-lock.json
+!server/src/
+!server/src/**
+**/.env*

@@ -1,0 +1,537 @@
+{
+  "environment": {
+    "python": "3.12.8",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.2.1",
+    "scipy": "1.17.1",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "random_forest": {
+    "settings": {
+      "random_state": 42,
+      "criterion": "gini",
+      "max_features": "sqrt",
+      "bootstrap": true,
+      "n_jobs": 1
+    },
+    "control": {
+      "n_estimators": [
+        3,
+        5
+      ]
+    },
+    "probe": {
+      "id": "RF-01",
+      "inputs": {
+        "affected_flats": 8,
+        "hours_since_start": 3.0,
+        "service_unavailable": 1,
+        "immediate_safety_hazard": 0
+      },
+      "3_trees": {
+        "tree_top_labels": [
+          "High",
+          "High",
+          "Medium"
+        ],
+        "mean_leaf_probability": {
+          "High": 0.666666667,
+          "Low": 0.0,
+          "Medium": 0.333333333
+        }
+      },
+      "5_trees": {
+        "tree_top_labels": [
+          "High",
+          "High",
+          "Medium",
+          "High",
+          "High"
+        ],
+        "mean_leaf_probability": {
+          "High": 0.8,
+          "Low": 0.0,
+          "Medium": 0.2
+        }
+      }
+    },
+    "label_order": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "train_rows": 48,
+    "train_label_counts": {
+      "Low": 16,
+      "Medium": 16,
+      "High": 16
+    },
+    "test_rows": 18,
+    "test_label_counts": {
+      "High": 6,
+      "Medium": 6,
+      "Low": 6
+    },
+    "runs": {
+      "3_trees": {
+        "correct": 16,
+        "accuracy": 0.8888888888888888,
+        "confusion_matrix": [
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            0
+          ],
+          [
+            0,
+            1,
+            5
+          ]
+        ],
+        "incorrect_ids": [
+          "RF-06",
+          "RF-11"
+        ]
+      },
+      "5_trees": {
+        "correct": 16,
+        "accuracy": 0.8888888888888888,
+        "confusion_matrix": [
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            0
+          ],
+          [
+            0,
+            1,
+            5
+          ]
+        ],
+        "incorrect_ids": [
+          "RF-06",
+          "RF-11"
+        ]
+      }
+    },
+    "changed_label_ids": [],
+    "predictions": [
+      {
+        "id": "RF-01",
+        "expected": "High",
+        "3_trees": "High",
+        "5_trees": "High"
+      },
+      {
+        "id": "RF-02",
+        "expected": "High",
+        "3_trees": "High",
+        "5_trees": "High"
+      },
+      {
+        "id": "RF-03",
+        "expected": "High",
+        "3_trees": "High",
+        "5_trees": "High"
+      },
+      {
+        "id": "RF-04",
+        "expected": "High",
+        "3_trees": "High",
+        "5_trees": "High"
+      },
+      {
+        "id": "RF-05",
+        "expected": "High",
+        "3_trees": "High",
+        "5_trees": "High"
+      },
+      {
+        "id": "RF-06",
+        "expected": "High",
+        "3_trees": "Medium",
+        "5_trees": "Medium"
+      },
+      {
+        "id": "RF-07",
+        "expected": "Medium",
+        "3_trees": "Medium",
+        "5_trees": "Medium"
+      },
+      {
+        "id": "RF-08",
+        "expected": "Medium",
+        "3_trees": "Medium",
+        "5_trees": "Medium"
+      },
+      {
+        "id": "RF-09",
+        "expected": "Medium",
+        "3_trees": "Medium",
+        "5_trees": "Medium"
+      },
+      {
+        "id": "RF-10",
+        "expected": "Medium",
+        "3_trees": "Medium",
+        "5_trees": "Medium"
+      },
+      {
+        "id": "RF-11",
+        "expected": "Medium",
+        "3_trees": "Low",
+        "5_trees": "Low"
+      },
+      {
+        "id": "RF-12",
+        "expected": "Medium",
+        "3_trees": "Medium",
+        "5_trees": "Medium"
+      },
+      {
+        "id": "RF-13",
+        "expected": "Low",
+        "3_trees": "Low",
+        "5_trees": "Low"
+      },
+      {
+        "id": "RF-14",
+        "expected": "Low",
+        "3_trees": "Low",
+        "5_trees": "Low"
+      },
+      {
+        "id": "RF-15",
+        "expected": "Low",
+        "3_trees": "Low",
+        "5_trees": "Low"
+      },
+      {
+        "id": "RF-16",
+        "expected": "Low",
+        "3_trees": "Low",
+        "5_trees": "Low"
+      },
+      {
+        "id": "RF-17",
+        "expected": "Low",
+        "3_trees": "Low",
+        "5_trees": "Low"
+      },
+      {
+        "id": "RF-18",
+        "expected": "Low",
+        "3_trees": "Low",
+        "5_trees": "Low"
+      }
+    ]
+  },
+  "naive_bayes": {
+    "settings": {
+      "alpha": 1.0,
+      "fit_prior": true,
+      "training_text": "title_and_description",
+      "lowercase": true,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "vocabulary_size": 228
+    },
+    "control": {
+      "test_text": [
+        "title_only",
+        "title_and_description"
+      ]
+    },
+    "class_prior": {
+      "Electrical": 0.25,
+      "Housekeeping": 0.25,
+      "Lift": 0.25,
+      "Plumbing": 0.25
+    },
+    "word_likelihood": {
+      "water": {
+        "Electrical": 0.002881844,
+        "Housekeeping": 0.002849003,
+        "Lift": 0.002739726,
+        "Plumbing": 0.038997214
+      },
+      "lift": {
+        "Electrical": 0.002881844,
+        "Housekeeping": 0.002849003,
+        "Lift": 0.04109589,
+        "Plumbing": 0.002785515
+      },
+      "doors": {
+        "Electrical": 0.002881844,
+        "Housekeeping": 0.002849003,
+        "Lift": 0.024657534,
+        "Plumbing": 0.002785515
+      }
+    },
+    "probe": {
+      "id": "NB-01",
+      "title": "Water on the floor",
+      "description": "The lift doors are jammed and the car is stuck between floors.",
+      "title_only": {
+        "known_token_counts": {
+          "water": 1,
+          "on": 1,
+          "the": 1,
+          "floor": 1
+        },
+        "unknown_tokens": [],
+        "posterior": {
+          "Electrical": 0.004603615,
+          "Housekeeping": 0.014485303,
+          "Lift": 0.027871934,
+          "Plumbing": 0.953039148
+        },
+        "empty_vector_ids": [
+          "NB-04",
+          "NB-12"
+        ]
+      },
+      "title_and_description": {
+        "known_token_counts": {
+          "water": 1,
+          "on": 1,
+          "the": 3,
+          "floor": 1,
+          "lift": 1,
+          "doors": 1,
+          "are": 1,
+          "jammed": 1,
+          "and": 1,
+          "car": 1,
+          "is": 1,
+          "stuck": 1,
+          "between": 1,
+          "floors": 1
+        },
+        "unknown_tokens": [],
+        "posterior": {
+          "Electrical": 1.689e-06,
+          "Housekeeping": 2.093e-06,
+          "Lift": 0.999910422,
+          "Plumbing": 8.5796e-05
+        },
+        "empty_vector_ids": []
+      }
+    },
+    "label_order": [
+      "Plumbing",
+      "Electrical",
+      "Lift",
+      "Housekeeping"
+    ],
+    "train_rows": 40,
+    "train_label_counts": {
+      "Plumbing": 10,
+      "Electrical": 10,
+      "Lift": 10,
+      "Housekeeping": 10
+    },
+    "test_rows": 16,
+    "test_label_counts": {
+      "Lift": 4,
+      "Plumbing": 4,
+      "Electrical": 4,
+      "Housekeeping": 4
+    },
+    "runs": {
+      "title_only": {
+        "correct": 8,
+        "accuracy": 0.5,
+        "confusion_matrix": [
+          [
+            2,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            2
+          ]
+        ],
+        "incorrect_ids": [
+          "NB-01",
+          "NB-03",
+          "NB-04",
+          "NB-05",
+          "NB-08",
+          "NB-09",
+          "NB-14",
+          "NB-16"
+        ]
+      },
+      "title_and_description": {
+        "correct": 16,
+        "accuracy": 1.0,
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4
+          ]
+        ],
+        "incorrect_ids": []
+      }
+    },
+    "changed_label_ids": [
+      "NB-01",
+      "NB-03",
+      "NB-04",
+      "NB-05",
+      "NB-08",
+      "NB-09",
+      "NB-14",
+      "NB-16"
+    ],
+    "predictions": [
+      {
+        "id": "NB-01",
+        "expected": "Lift",
+        "title_only": "Plumbing",
+        "title_and_description": "Lift"
+      },
+      {
+        "id": "NB-02",
+        "expected": "Lift",
+        "title_only": "Lift",
+        "title_and_description": "Lift"
+      },
+      {
+        "id": "NB-03",
+        "expected": "Lift",
+        "title_only": "Electrical",
+        "title_and_description": "Lift"
+      },
+      {
+        "id": "NB-04",
+        "expected": "Lift",
+        "title_only": "Electrical",
+        "title_and_description": "Lift"
+      },
+      {
+        "id": "NB-05",
+        "expected": "Plumbing",
+        "title_only": "Lift",
+        "title_and_description": "Plumbing"
+      },
+      {
+        "id": "NB-06",
+        "expected": "Plumbing",
+        "title_only": "Plumbing",
+        "title_and_description": "Plumbing"
+      },
+      {
+        "id": "NB-07",
+        "expected": "Plumbing",
+        "title_only": "Plumbing",
+        "title_and_description": "Plumbing"
+      },
+      {
+        "id": "NB-08",
+        "expected": "Plumbing",
+        "title_only": "Electrical",
+        "title_and_description": "Plumbing"
+      },
+      {
+        "id": "NB-09",
+        "expected": "Electrical",
+        "title_only": "Lift",
+        "title_and_description": "Electrical"
+      },
+      {
+        "id": "NB-10",
+        "expected": "Electrical",
+        "title_only": "Electrical",
+        "title_and_description": "Electrical"
+      },
+      {
+        "id": "NB-11",
+        "expected": "Electrical",
+        "title_only": "Electrical",
+        "title_and_description": "Electrical"
+      },
+      {
+        "id": "NB-12",
+        "expected": "Electrical",
+        "title_only": "Electrical",
+        "title_and_description": "Electrical"
+      },
+      {
+        "id": "NB-13",
+        "expected": "Housekeeping",
+        "title_only": "Housekeeping",
+        "title_and_description": "Housekeeping"
+      },
+      {
+        "id": "NB-14",
+        "expected": "Housekeeping",
+        "title_only": "Plumbing",
+        "title_and_description": "Housekeeping"
+      },
+      {
+        "id": "NB-15",
+        "expected": "Housekeeping",
+        "title_only": "Housekeeping",
+        "title_and_description": "Housekeeping"
+      },
+      {
+        "id": "NB-16",
+        "expected": "Housekeeping",
+        "title_only": "Plumbing",
+        "title_and_description": "Housekeeping"
+      }
+    ]
+  }
+}

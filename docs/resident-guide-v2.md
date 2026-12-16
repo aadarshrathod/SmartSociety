@@ -5,7 +5,7 @@
 
 ## Complaint submit karna
 
-1. App mein **Resident** select karein aur apna naam/room select karein.
+1. App mein apne Resident username aur password se **Sign in** karein. Room aapke account se aata hai.
 2. **Report a problem** section mein **Short title** likhein.
 
    **Complaint title:** `Bathroom pipe leakage`
@@ -24,7 +24,7 @@
 
 1. **My complaints** section mein apni complaint dekhein.
 2. Caretaker status ko `Pending`, `In Progress` ya `Resolved` kar sakta hai.
-3. Update dekhne ke liye page refresh/reload karein.
+3. Naya status dekhne ke liye **My complaints** ke paas **Refresh** click karein.
 
 Resident status khud change nahi kar sakta. Current app automatic notification nahi bhejti.
 
@@ -32,8 +32,8 @@ Resident status khud change nahi kar sakta. Current app automatic notification n
 
 ### Source references
 
-- [Resident form aur complaint list](../client/src/App.jsx#L53)
-- [Complaint APIs aur validation](../server/src/app.js#L48)
+- [Resident form aur complaint list](../client/src/App.jsx)
+- [Complaint APIs aur validation](../server/src/app.js)
 - [Verified complaint workflow](../audience-brief.md#L19)
 - [Browser verification aur duplicate issue](../ui-check.md#L16)
 
@@ -48,7 +48,7 @@ Submission, empty-field validation, caretaker visibility, status updates aur rel
 ### Open questions
 
 - Duplicate complaint ko block karna hai ya warning dikhani hai?
-- Real resident login ka final method kya hoga?
+- Resident onboarding aur password recovery kaise handle karenge?
 - Categories, attachments aur notifications kab add honge?
 - Status history aur reopening rules kya honge?
 

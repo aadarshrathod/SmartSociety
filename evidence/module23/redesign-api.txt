@@ -1,0 +1,20 @@
+npm notice run smartsociety-complaint-api@0.1.0 test
+npm notice run node --test
+✔ Resident and Caretaker log in and get trusted profiles without password hashes (3703.2662ms)
+✔ invalid credentials get the same 401 without issuing a token (471.4145ms)
+✔ missing, invalid and expired JWTs and the old demo header are rejected (21.4772ms)
+✔ a Resident can read existing complaints with the original owner ID (6.286ms)
+✔ Resident creates a validated complaint and Caretaker updates it for Resident read-back (42.0583ms)
+✔ only the authorized role can create a complaint or update its status (9.853ms)
+✔ Residents cannot list or read another Resident’s complaints (11.6763ms)
+✔ a second society is isolated for lists, details and status updates (50.8902ms)
+✔ production startup fails closed with missing or unauthenticated MongoDB (3392.6791ms)
+✔ repeated failed sign-ins are rate limited (25.6008ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11542.7515

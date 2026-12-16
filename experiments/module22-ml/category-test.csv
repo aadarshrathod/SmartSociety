@@ -1,0 +1,17 @@
+id,title,description,category
+NB-01,Water on the floor,The lift doors are jammed and the car is stuck between floors.,Lift
+NB-02,Elevator display frozen,The elevator stops above the landing and its doors will not open.,Lift
+NB-03,Power issue in lobby,The lift call button lights up but the car is stuck on the top floor.,Lift
+NB-04,Phir se atak gayi,Lift phir se teesri manzil par atak gayi.,Lift
+NB-05,Slippery landing,Water is dripping from a supply pipe above the landing.,Plumbing
+NB-06,Kitchen tap dry,No water comes from the kitchen tap even with the supply valve open.,Plumbing
+NB-07,Bathroom flooding,A blocked drain keeps pushing water back up through the bathroom floor.,Plumbing
+NB-08,Leak beside switchboard,Water from a cracked supply pipe is spreading under the switchboard.,Plumbing
+NB-09,Lift lobby dark,The lift runs normally but the hallway lights went out when the breaker tripped.,Electrical
+NB-10,Burnt smell,The outlet sparks and the power cuts when we plug in a lamp.,Electrical
+NB-11,Corridor lights blinking,The bulbs and sockets keep flickering after the breaker trips.,Electrical
+NB-12,Bijli nahi,Switchboard se awaaz aa rahi hai aur pankha band hai.,Electrical
+NB-13,Basement needs attention,The waste bins are full and garbage bags need collection.,Housekeeping
+NB-14,Lobby water spill,Someone spilled a bucket of water while mopping and the floor needs cleaning.,Housekeeping
+NB-15,Staircase litter,Please sweep the dust and collect the food wrappers from the stairs.,Housekeeping
+NB-16,Bad smell near drain,The drain is clear but the nearby garbage bags have not been collected.,Housekeeping

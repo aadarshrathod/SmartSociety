@@ -1,0 +1,55 @@
+name: smartsociety-local
+
+services:
+  app:
+    build: .
+    environment:
+      PORT: "5000"
+      MONGODB_HOST: mongo:27017
+      MONGODB_PASSWORD_FILE: /run/secrets/mongo_app_password
+      JWT_SECRET_FILE: /run/secrets/jwt_secret
+    secrets:
+      - mongo_app_password
+      - jwt_secret
+    ports:
+      - "127.0.0.1:${SMARTSOCIETY_PORT:-5080}:5000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          fetch('http://127.0.0.1:5000/api/health')
+          .then(async response => {
+            const health = await response.json();
+            if (!response.ok || health.ok !== true || health.database !== 'connected') {
+              process.exitCode = 1;
+            }
+          })
+          .catch(() => { process.exitCode = 1; });
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  mongo:
+    image: mongo:8.0
+    command: ["mongod", "--auth", "--bind_ip_all"]
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "if (!db.adminCommand({ ping: 1 }).ok) quit(1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  mongo-data:
+
+secrets:
+  mongo_app_password:
+    file: ${SMARTSOCIETY_SECRETS_DIR:?Set SMARTSOCIETY_SECRETS_DIR to the local secret directory}/mongo-app-password
+  jwt_secret:
+    file: ${SMARTSOCIETY_SECRETS_DIR:?Set SMARTSOCIETY_SECRETS_DIR to the local secret directory}/jwt-secret

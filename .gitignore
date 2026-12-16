@@ -4,6 +4,8 @@ server/.mongodb-binaries/
 .env
 .env.*
 !.env.example
+/.secrets/
+.vercel/
 npm-debug.log*
 
 /gh
