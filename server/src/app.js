@@ -33,8 +33,10 @@ function ensureText(value, label, maxLength) {
 app.get('/api/health', async (req, res) => {
   let connected = false;
   try {
-    if (mongoose.connection.readyState === 1) {
-      await mongoose.connection.db.command({ ping: 1 }, { timeoutMS: 2000 });
+    const database = mongoose.connection.db;
+    // An idle function can resume before Mongoose has received a fresh heartbeat.
+    if (database) {
+      await database.command({ ping: 1 }, { timeoutMS: 2000 });
       connected = true;
     }
   } catch {

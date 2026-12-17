@@ -81,6 +81,29 @@ test.after(async () => {
   }
 });
 
+test('health reports the MongoDB ping result when connection state is stale', async (t) => {
+  const readyState = Object.getOwnPropertyDescriptor(mongoose.Connection.prototype, 'readyState');
+  Object.defineProperty(mongoose.connection, 'readyState', {
+    ...readyState,
+    configurable: true,
+    get: () => mongoose.STATES.disconnected
+  });
+  t.after(() => {
+    delete mongoose.connection.readyState;
+  });
+
+  const healthy = await request(app).get('/api/health').expect('Cache-Control', 'no-store').expect(200);
+  assert.equal(healthy.body.ok, true);
+  assert.equal(healthy.body.database, 'connected');
+
+  t.mock.method(mongoose.connection.db, 'command', async () => {
+    throw new Error('Database ping failed.');
+  });
+  const unavailable = await request(app).get('/api/health').expect('Cache-Control', 'no-store').expect(503);
+  assert.equal(unavailable.body.ok, false);
+  assert.equal(unavailable.body.database, 'disconnected');
+});
+
 test('Resident and Caretaker log in and get trusted profiles without password hashes', async () => {
   for (const [username, role] of [['resident-101', 'resident'], ['caretaker-1', 'caretaker']]) {
     const profile = await asUser(request(app).get('/api/auth/me'), username)
